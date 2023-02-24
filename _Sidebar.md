@@ -1,4 +1,5 @@
-- [Home](https://github.com/protoloft/klipper_z_calibration/wiki)  
+- [Home](https://github.com/protoloft/klipper_z_calibration/wiki)
+- [Changelog](https://github.com/protoloft/klipper_z_calibration/wiki/Changelog)
 - [Why This](https://github.com/protoloft/klipper_z_calibration/wiki/Why-This)
 - [Requirements](https://github.com/protoloft/klipper_z_calibration/wiki/Requirements)
 - [What It Does](https://github.com/protoloft/klipper_z_calibration/wiki/What-It-Does)
