@@ -7,3 +7,10 @@ in the printer from the temperature, the nozzle, the flex plate, any modding on 
 or bed or even changing the z endstop position value in the Klipper configuration. Any of these
 changes, or all of them together, will not affect the first layer at all - if you use this
 plugin.
+
+## Disclaimer
+
+You use it at your onw risk! I'm not responsible for any damage that might result. Although,
+this extension works rock solid for me and many others for many year now. Always be careful
+and double check everything when configuring or working with your printer. Never leave it
+unattended while printing!
