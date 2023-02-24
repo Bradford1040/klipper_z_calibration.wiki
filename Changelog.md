@@ -1,0 +1,43 @@
+- **v0.9.2** (2022-07-08)
+  - The probe is now docked again before throwing an error when end_gcode is used (thanks to top-gun).
+  - Probings are now more consistent because the probing sequence is also used for bed probing.
+  - Safer: the check for an attached probe is now performed after movement to the probing position.
+- **v0.9.1** (2022-04-06)
+  - The dummy system service for Moonraker's update manager is removed. :tada:
+  - **:exclamation:Please update this plugin and Moonraker, edit your moonraker.conf and run
+    the install.sh script again!**
+- **v0.9.0** (2022-04-05)
+  - **CAUTION:** The X and Y position configurations are now merged into a combined X,Y parameter,
+  - **:exclamation:Please update your Configuration!**
+  - The CALIBRATE_Z command has an optional parameter for the probing position on the bed.
+  - Removed restriction on relative reference index in "bed_mesh" section.
+  - Some other small changes from the failed Klipper PR are now merged back in.
+  - Example configurations are removed because they were just examples and confused many people.
+- **v0.8.1** (2022-02-21)
+  - Now, the relative reference index (RRI) of the bed mesh is read each time the calibration.
+    is performed. So, feel free to use any adaptive mesh macro you like. :tada:
+  - Checks for homed axes and attached probe just before use.
+  - A new Z-Tilt macro in the examples.
+  - Documentation improvements for installation, configuration and switch_offset.
+- **v0.8.0** (2021-08-09)
+  - New configurations for executing G-Code commands (useful for Voron V1 users).
+  - Bugfix for configuring the z_calibration too early (many thanks to Frix-x).
+  - New example configurations.
+  - **Action needed** for the Moonraker update, see: [Moonraker Update Manager](https://github.com/protoloft/klipper_z_calibration/wiki/How-To-Install-It#moonraker-update-manager)
+- **v0.7.0** (2021-06-23)
+  - New "PROBE_Z_ACCURACY" command.
+  - Rename the dummy service (**CAUTION**: the configuration needs to be adjusted for this!).
+  - Fix in "_SET_ACC" Macro.
+- **v0.6.2** (2021-06-01)
+  - Added Moonraker Update capability as requested.
+- **v0.5** (2021-05-30)
+  - Added compatibility with newer versions of Klipper.
+- **v0.4** (2021-05-17)
+  - The "calibrate_z:probe_bed_x|y" settings can be omitted in the configuration and the
+  "mesh:relative_reference_index" of the bed mesh is used by default instead.
+- **v0.3** (2021-05-13)
+  - Added a new option to quickly probe down before recording probing samples.
+  - And all indirect properties from other sections can now be customized.
+- **v0.2** (2021-05-12)
+  - Probing repeatability is now dramatically improved by using the probing
+    procedure instead of the homing procedure!
