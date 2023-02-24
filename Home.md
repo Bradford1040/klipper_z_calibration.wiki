@@ -11,6 +11,6 @@ plugin.
 ## Disclaimer
 
 You use it at your onw risk! I'm not responsible for any damage that might result. Although,
-this extension works rock solid for me and many others for many year now. Always be careful
+this extension works rock solid for me and many others for years now. Always be careful
 and double check everything when configuring or working with your printer. Never leave it
 unattended while printing!
