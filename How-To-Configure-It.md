@@ -1,11 +1,14 @@
+>:pushpin: **Qick Hint:** Remember, the smaller the switch-offset, the further the
+> nozzle is away from the bed! :wink:
+
 Although I wrote at the beginning that you never have to calibrate the z-offset manually
 again, you should do it now. This will prevent the calculated z-offset from becomming too
 large. So, this plugin acts more like an automatic baby-stepping.
 
 ### Preconditions
 
-As a prerequisite, the probe must be properly configured. It must work without problems!
-If you don't know how, **please have a look at the
+As a prerequisite, the probe must be properly configured. It must work reliably without any
+problems! If you don't know how, **please have a look at the
 [KlickyProbe](https://github.com/jlas1/Klicky-Probe) and how to configure it!**
 There is also a very good but complex example configuration by
 [zellneralex](https://github.com/zellneralex/klipper_config/tree/master).
@@ -18,9 +21,9 @@ A minimal startup configuration might look like this:
 
 ```text
 [z_calibration]
-nozzle_xy_position:   <X,Y position for clicking the nozzle on the z endstop>
-switch_xy_position:   <X,Y position for clicking the probe's switch body on the z endstop>
-bed_xy_position:      <X,Y position for probing the bed, for instance the center point>
+#nozzle_xy_position:   <X,Y position for clicking the nozzle on the z endstop - not needed if [safe_z_home] is used>
+switch_xy_offsets:    <X,Y offsets from the nozzle position for clicking the probe's switch body on the z endstop>
+#bed_xy_position:      <X,Y position for probing the bed, for instance the center point - not needed if mesh with relative_reference_index is used>
 switch_offset:        <offset of the switch trigger (read the Switch Offset section!)>
 start_gcode:          <macro name for attaching the probe>
 #before_switch_gcode: <macro name for attaching the probe AFTER probing the nozzle>
@@ -40,29 +43,43 @@ move the nozzle beyond this offset.
 
 ### Configurations
 
->:bulb: **NEW:** The X and Y coordinates are now combined into one option with an "X,Y" value.
+>:bulb: **NEW:** The nozzle position is set to the "safe_z_home" position by default
+> and the switch position can now be defined as an offset from the nozzle position.
 
 The following configuration is required to enable the plugin set some necessary values:
 
 ```text
 [z_calibration]
-nozzle_xy_position:
+nozzle_xy_position: default from home_xy_position of safe_z_home
 #   A X, Y coordinate (e.g. 100,100) of the nozzle, clicking on the z endstop.
-switch_xy_position:
+switch_xy_position: optional when switch_xy_offsets is used
 #   A X, Y coordinate (e.g. 100,100) of the probe's switch body, clicking on
 #   the z endstop.
+switch_xy_offsets: optional when switch_xy_position is used
+#   Instead of an absolute position (switch_xy_position), this configuration
+#   adds an X, Y offset (e.g. -6,-18) to the nozzle position.
 bed_xy_position: default from relative_reference_index of bed_mesh
-#   a X, Y coordinate (e.g. 100,100) where the print surface (e.g. the center
+#   A X, Y coordinate (e.g. 100,100) where the print surface (e.g. the center
 #   point) is probed. These coordinates are adjusted by the
 #   probe's X and Y offsets. The default is the relative_reference_index
 #   of the configured bed_mesh, if configured. It's possible to change the relative
 #   reference index at runtime or use the GCode argument BED_POSITION of CALIBRATE_Z.
+wiggle_xy_offsets: 0,0
+#   After probing the nozzle and retracting, move x some distance away and
+#   back. Useful to prevent the z endstop pin sticking to the nozzle and
+#   being pulled out of the assembly. Can be negative. Defaults to zero to
+#   disable it. Can be combined in x and y to move diagonally.
 switch_offset:
 #   The trigger point offset of the used mag-probe switch.
 #   A larger value will position the nozzle closer to the bed.
 #   This must be determined manually. More on this later
 #   in this section..
-max_deviation: 1.0
+offset_margins: -1.0,1.0
+#   The minimum and maximum margins allowed for the calculated offset.
+#   If the offset is outside these values, it will stop!
+#   The margin can be defined as "min,max" e.g. "-0.5,1.5" or by just one
+#   value e.g. "1.0" which translates to "-1.0,1.0" (which is also the default).
+max_deviation: DEPRECATED - please use offset_margins instead!
 #   The maximum allowed deviation of the calculated offset.
 #   If the offset exceeds this value, it will stop!
 #   The default is 1.0 mm.
@@ -78,7 +95,11 @@ samples_tolerance_retries: default from "probe:samples_tolerance_retries" sectio
 samples_result: default from "probe:samples_result" section
 #   The calculation method when sampling more than once - either
 #   "median" or "average". The default is from the probe's configuration.
-clearance: 2 * z_offset from the "probe:z_offset" section
+safe_z_height: 2 * z_offset from the "probe:z_offset" section
+#   The absolute z position in mm to move to before moving to the next
+#   position. The default is two times the z_offset from the probe's
+#   configuration. The minimum safe z height is 3mm.
+clearance: DEPRECATED - please use safe_z_height instead!
 #   The distance in mm to move up before moving to the next
 #   position. The default is two times the z_offset from the probe's
 #   configuration.
@@ -128,11 +149,12 @@ When using a bed mesh, it is recommended to configure it with a relative referen
 ("bed_mesh:relative_reference_index" setting). However, this is no longer enforced. With a
 configured relative reference, the position at this index becomes the Z=0 point of the mesh.
 So, it's good to calibrate Z at this point. If there is no "bed_xy_position", in then the
-configuration, the relative reference index will be read each time the calibration is started. It's possible to change this index with a macro at runtime.
+configuration, the relative reference index will be read each time the calibration is started.
+It's possible to change this index with a macro at runtime.
 
 This is used by adaptive mesh macros. They create a smaller mesh that is applied only to the
 area that will be used by the current print job. An example would be the Frix-x macro which
-can be found [here](https://github.com/Frix-x/klipper-voron-V2).
+can be found [here](https://github.com/Frix-x/klippain).
 
 >:point_up: **NOTE:** Be careful with adaptive mesh macros because they use Klipper's mesh function
 >in an unsupported way! It's important to calibrate Z correctly for the created mesh!

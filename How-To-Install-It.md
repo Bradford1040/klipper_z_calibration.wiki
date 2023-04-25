@@ -1,39 +1,61 @@
-To install this plugin, you need to copy the file `z_calibration.py` into the `extras`
+## Automatic Installation
+
+To install this plugin, you just need to clone this repo and run the `install.sh` script:
+
+```bash
+cd ~
+git clone https://github.com/protoloft/klipper_z_calibration.git
+./klipper_z_calibration/install.sh
+```
+
+And you are done!
+
+If the Klipper installation is not in `~/klipper` or the `moonraker.conf` not in
+`~/printer_data/config/`, then they must be specified with the install script:
+
+```bash
+./klipper_z_calibration/install.sh -k /my-home/my-klipper-directory -m /my-home/my-config/moonraker.conf
+```
+
+If you are using multiple instances of Klipper, use the `-n` option for the number of instances
+used:
+
+```bash
+./klipper_z_calibration/install.sh -n 2
+```
+
+It is safe to run the install script multiple times.
+
+This installer will link the `z_calibration.py` from this directory into the Klipper extras folder,
+adds this repository to the update manager of Moonraker and finally restarts Moonraker and Klipper.
+
+## Manual Installation
+
+For a manual installation, copy the `z_calibration.py` from this repo into the `klippy/extras`
 folder of Klipper. Like this:
 
 ```bash
 /home/pi/klipper/klippy/extras/z_calibration.py
 ```
 
-An alternative would be to clone this repo and run the `install.sh` script. Like this:
+And restart Klipper (not Firmware restart!) in Mainsail/Fluidd or by:
 
 ```bash
-cd /home/pi
-git clone https://github.com/protoloft/klipper_z_calibration.git
-./klipper_z_calibration/install.sh
+sudo systemctl restart klipper
 ```
 
-It's safe to run the install script multiple times.
+## Moonraker Update Manager
 
-See the [Moonraker Update Manager](#moonraker-update-manager) section for more information.
-
-### Moonraker Update Manager
-
->:bulb: **NEW:** With a recent Moonraker version, the dummy service is no longer
-> needed. If you have updated to version 0.9.1, you will need to add the following
-> configuration block in your "moonraker.conf" file. The old dummy service
-> can be removed by rerunning the install script again. Like:
-> `/home/pi/klipper_z_calibration/install.sh`
+>:bulb: **NEW:** The automatic installation with the install script does this step for you now!
 
 It's possible to keep this extension up to date with the Moonraker's update manager by
 adding this configuration block to the "moonraker.conf" file:
 
 ```text
-[update_manager client z_calibration]
+[update_manager z_calibration]
 type: git_repo
 path: ~/klipper_z_calibration
 origin: https://github.com/protoloft/klipper_z_calibration.git
-install_script: install.sh
 managed_services: klipper
 ```
 
@@ -43,8 +65,29 @@ This requires that you clone this repository into your home directory (e.g. /hom
 git clone https://github.com/protoloft/klipper_z_calibration.git
 ```
 
-The installation script assumes that Klipper is also installed in your home directory under
-"klipper": `${HOME}/klipper`.
+And link the plugin into Klipper:
 
->:point_up: **NOTE:** If your Moonraker is not on a recent version, you may get an error
-> with the "managed_services" line!
+```bash
+ln -sf klipper_z_calibration/z_calibration.py ~/klipper/klippy/extras/z_calibration.py
+```
+
+>:point_up: **NOTE:** If you are upgrading from a version prior to 0.9.1, please run
+> the install script again.
+
+## Uninstalling
+
+To uninstall this plugin run:
+
+```bash
+~/klipper_z_calibration/install.sh -u
+```
+
+It will remove the plugin from Klipper.
+
+You need to remove the `[z_calibration]` configuration from Klipper, the
+`[update_manager z_calibration]` block from the `moonraker.conf` and delete
+the cloned repository:
+
+```bash
+rm -r ~/klipper_z_calibration
+```

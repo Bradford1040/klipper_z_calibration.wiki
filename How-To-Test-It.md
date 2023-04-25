@@ -4,7 +4,7 @@ calibration can be verified by `GET_POSITION`:
 
 ```text
 > CALIBRATE_Z
-> Z-CALIBRATION: ENDSTOP=-0.300 NOZZLE=-0.267 SWITCH=2.370 PROBE=3.093 --> OFFSET=-0.010000
+> Z-CALIBRATION: probe=3.093 - (switch=2.370 - nozzle=-0.267 + switch_offset=0.466) --> new offset=-0.010000
 > GET_POSITION
 > mcu: stepper_x:17085 stepper_y:15625 stepper_z:-51454 stepper_z1:-51454 stepper_z2:-51454 stepper_z3:-51454
 > stepper: stepper_x:552.500000 stepper_y:-47.500000 stepper_z:10.022500 stepper_z1:10.022500 stepper_z2:10.022500 stepper_z3:10.022500

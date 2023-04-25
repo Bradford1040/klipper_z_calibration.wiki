@@ -49,12 +49,13 @@ The print start sequence might look like this:
 
 1. Home all axes
 2. Heat up the bed and nozzle (and chamber)
-3. Get probe, make QGL or Z-Tilt, park probe
+3. Get probe, make QGL or Z-Tilt, park probe if needed
 4. Purge and clean the nozzle if available
 5. (Get probe), CALIBRATE_Z, (park probe)
-6. (Adjust z-offset if needed)
-7. Print intro line
-8. Start printing...
+6. (Adjust z-offset if needed (e.g. textured plates))
+7. create/load mesh if used
+8. Print intro line
+9. Start printing...
 
 For textured plates, it might be necessary to adjust the offset to be closer to the bed.
 This can be done from the slicers start GCode by adding a parameter to the `PRINT_START` macro
@@ -68,7 +69,7 @@ SET_GCODE_OFFSET Z_ADJUST={params.Z_ADJUST|default(0.0)|float} MOVE=1
 Then, you can use `PRINT_START Z_ADJUST=0.0` in your slicer. This does **not** reset the
 offset set by the calibration but adjusts it by the given value!
 
->:point_up: **NOTE:** Do not home Z again after performing this calibration or it will need
+>:point_up: **NOTE:** Do not home Z again after performing this calibration or it will
 > need to be performed again!
 
 Now, I wish you happy printing with a perfect first layer every time - no matter what you have
@@ -83,6 +84,12 @@ The calibration can be reset by executing this GCode command:
 SET_GCODE_OFFSET Z=0.0
 ```
 
+#### The Z Position Endstop
+
+The `CALIBRATE_Z` command also prints an adjusted position endstop value for the Z axis according
+to the offset just determined. This value can be used to adjust the `position_endstop` value in
+the configuration. This ensures that larger offsets do not occur.
+
 ### Command PROBE_Z_ACCURACY
 
 There is also a PROBE_Z_ACCURACY command to test the accuracy of the z endstop:
@@ -94,3 +101,24 @@ PROBE_Z_ACCURACY [PROBE_SPEED=<mm/s>] [LIFT_SPEED=<mm/s>] [SAMPLES=<count>] [SAM
 It calculates the maximum, minimum, average, median and standard deviation of multiple probe samples
 at the endstop by taking the configured nozzle position at the endstop. The optional parameters default
 to their corresponding settings in the z_calibration config section.
+
+### Command CALCULATE_SWITCH_OFFSET
+
+This command is new. It is intended to help you find the correct switch-offset by manually
+calibrating the Z offset.
+
+1. Set the `switch_offset` to any value greater 0.0 (for example: 0.5)
+2. Restart the Klipper firmware
+3. Run a `CALIBRATE_Z`
+4. Move the nozzle to the center of the bed and perform a manual Z offset calibration by moving
+   the nozzle down, step by step, until it barely touches the print surface.
+5. Run the `CALCULATE_SWITCH_OFFSET`
+6. Set and test the given `switch_offset`
+
+If the calculated switch-offset would be negative, a warning will be printed. This means that the
+nozzle is still too far away from the surface or something else is wrong with the setup.
+
+It may still be necessary to fine-tune the switch-offset afterwards to get a perfect first layer.
+
+>:pushpin: **Note:** Again, the smaller the switch-offset, the further the
+> nozzle is away from the bed!

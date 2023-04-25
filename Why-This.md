@@ -9,4 +9,3 @@
 
 And this is what I did with this plugin. I simply combined these two probing methods to be
 completely independent of any offset calibrations - forever. This is so amazing! :tada:
-

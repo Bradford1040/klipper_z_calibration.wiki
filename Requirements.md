@@ -5,16 +5,9 @@
   (e.g. [this one from Annex](https://github.com/Annex-Engineering/Quickdraw_Probe),
   or the popular drop in replacement [KlickyProbe](https://github.com/jlas1/Klicky-Probe)
   with many mounting options)
-- Both, the z endstop and the mag-probe are configured correctly and homing and QGL are working.
-- The file "z_calibration.py" has to be copied into the folder `klipper/klippy/extras`.
-  Klipper will then load this file when it finds the "[z_calibration]" configuration section.
-  This will not interfere with the Moonraker's Klipper update since git ignores unknown
-  files.
-- It is good practice to use the probe switch as a normally closed contact. Then, the macros
-- can detect if the probe is properly attached/released. The plugin is also able to detect that
-  the mag-probe is attached to the print head - otherwise it will stop!
+- Both, the z endstop and the mag-probe are configured correctly and homing (and QGL/Z-Tilt) are working.
+- The probe has to be configured as normally normally closed contact. Then, macros can detect
+  if the probe is properly attached/released. Additionally, the plugin checks just before
+  every probing if the mag-probe is still attached to the print head - otherwise it will stop!
 - (My previous Klipper macro to compensate for the temperature dependent expansion of the
   z endstop rod is **not** needed anymore.)
-
->:point_up: **Note:** After copying the Python script, a full restart of the Klipper service
-> is required to load it!
