@@ -110,10 +110,12 @@ calibrating the Z offset.
 1. Set the `switch_offset` to any value greater 0.0 (for example: 0.5)
 2. Restart the Klipper firmware
 3. Run a `CALIBRATE_Z`
-4. Move the nozzle to the center of the bed and perform a manual Z offset calibration by moving
-   the nozzle down, step by step, until it barely touches the print surface.
-5. Run the `CALCULATE_SWITCH_OFFSET`
-6. Set and test the given `switch_offset`
+4. Without the probe, move the nozzle to the center of the bed and perform a manual Z offset
+   calibration by moving the nozzle down, step by step, until it barely touches the print surface.
+5. Then, run the `CALCULATE_SWITCH_OFFSET`
+6. If everything is correct, it will print an estimated switch offset. Set this given value as
+   `switch_offset` in the configuration and test it.
+7. After verifying the switch offset, you can fine tune the the first layer by actually printing tests.
 
 If the calculated switch-offset would be negative, a warning will be printed. This means that the
 nozzle is still too far away from the surface or something else is wrong with the setup.
