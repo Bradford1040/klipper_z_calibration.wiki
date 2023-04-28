@@ -68,7 +68,8 @@ wiggle_xy_offsets: 0,0
 #   After probing the nozzle and retracting, move x some distance away and
 #   back. Useful to prevent the z endstop pin sticking to the nozzle and
 #   being pulled out of the assembly. Can be negative. Defaults to zero to
-#   disable it. Can be combined in x and y to move diagonally.
+#   disable it. Can be combined in x and y to move diagonally. Be careful
+#   to not move your nozzle out of range!
 switch_offset:
 #   The trigger point offset of the used mag-probe switch.
 #   A larger value will position the nozzle closer to the bed.
