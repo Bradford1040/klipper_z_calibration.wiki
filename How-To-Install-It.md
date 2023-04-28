@@ -68,7 +68,7 @@ git clone https://github.com/protoloft/klipper_z_calibration.git
 And link the plugin into Klipper:
 
 ```bash
-ln -sf klipper_z_calibration/z_calibration.py ~/klipper/klippy/extras/z_calibration.py
+ln -sf ~/klipper_z_calibration/z_calibration.py ~/klipper/klippy/extras/z_calibration.py
 ```
 
 >:point_up: **NOTE:** If you are upgrading from a version prior to 0.9.1, please run
