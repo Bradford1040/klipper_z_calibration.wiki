@@ -96,7 +96,7 @@ samples_tolerance_retries: default from "probe:samples_tolerance_retries" sectio
 samples_result: default from "probe:samples_result" section
 #   The calculation method when sampling more than once - either
 #   "median" or "average". The default is from the probe's configuration.
-safe_z_height: 2 * z_offset from the "probe:z_offset" section
+safe_z_height: default is 2 * z_offset from the "probe:z_offset" section
 #   The absolute z position in mm to move to before moving to the next
 #   position. The default is two times the z_offset from the probe's
 #   configuration. The minimum safe z height is 3mm.
@@ -199,3 +199,23 @@ the various forces in the system. But forces can change for many reasons. The be
 is that the actuator is pushed all the way in until the pin touches the body of the
 switch - before the endstop is triggered! But it could be anything in between...
 So, there is no reason not to touch the body directly in a safe and robust way :thumbsup:
+
+### Probe Dock Position
+
+For example, if the probe is not docked to the gantry, but to the bed, it is important
+to have a correct Z-height. So, the docking process may fail after auto-calibration if
+the applied offset is too high. However, there is a workaround by setting the GCode offset
+back to zero within the attach and dock macros. To make it valid only in the macro, you
+can use the save/restore GCode state commands like this:
+
+```text
+SAVE_GCODE_STATE NAME=YOUR_MACRO_NAME
+SET_GCODE_OFFSET Z=0.0
+
+your macro content here...
+
+RESTORE_GCODE_STATE NAME=YOUR_MACRO_NAME
+```
+
+This will save the state including the calibrated offset, reset it to zero, run the
+attach/dock routine and restore the calibrated offset.
