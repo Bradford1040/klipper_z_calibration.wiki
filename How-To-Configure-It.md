@@ -23,7 +23,7 @@ A minimal startup configuration might look like this:
 [z_calibration]
 #nozzle_xy_position:   <X,Y position for clicking the nozzle on the z endstop - not needed if [safe_z_home] is used>
 switch_xy_offsets:    <X,Y offsets from the nozzle position for clicking the probe's switch body on the z endstop>
-#bed_xy_position:      <X,Y position for probing the bed, for instance the center point - not needed if mesh with relative_reference_index is used>
+#bed_xy_position:      <X,Y position for probing the bed, for instance the center point - not needed if mesh with zero_reference_position is used>
 switch_offset:        <offset of the switch trigger (read the Switch Offset section!)>
 start_gcode:          <macro name for attaching the probe>
 #before_switch_gcode: <macro name for attaching the probe AFTER probing the nozzle>
@@ -58,12 +58,13 @@ switch_xy_position: optional when switch_xy_offsets is used
 switch_xy_offsets: optional when switch_xy_position is used
 #   Instead of an absolute position (switch_xy_position), this configuration
 #   adds an X, Y offset (e.g. -6,-18) to the nozzle position.
-bed_xy_position: default from relative_reference_index of bed_mesh
+bed_xy_position: default from zero_reference_position (or relative_reference_index) of bed_mesh
 #   A X, Y coordinate (e.g. 100,100) where the print surface (e.g. the center
 #   point) is probed. These coordinates are adjusted by the
-#   probe's X and Y offsets. The default is the relative_reference_index
-#   of the configured bed_mesh, if configured. It's possible to change the relative
-#   reference index at runtime or use the GCode argument BED_POSITION of CALIBRATE_Z.
+#   probe's X and Y offsets. The default is the zero_reference_position which
+#   replaces the deprecated relative_reference_index
+#   of the configured bed_mesh, if configured. It's possible to change the zero
+#   reference position at runtime or use the GCode argument BED_POSITION of CALIBRATE_Z.
 wiggle_xy_offsets: 0,0
 #   After probing the nozzle and retracting, move x some distance away and
 #   back. Useful to prevent the z endstop pin sticking to the nozzle and
@@ -146,12 +147,13 @@ end_gcode:
 >:bulb: **NEW:** Adaptive mesh macros can now be used by redefining the RRI of the mesh
 > and/or by using the new "BED_POSITION" parameter of the "CALIBRATE_Z" command.
 
-When using a bed mesh, it is recommended to configure it with a relative reference index
-("bed_mesh:relative_reference_index" setting). However, this is no longer enforced. With a
-configured relative reference, the position at this index becomes the Z=0 point of the mesh.
-So, it's good to calibrate Z at this point. If there is no "bed_xy_position", in then the
-configuration, the relative reference index will be read each time the calibration is started.
-It's possible to change this index with a macro at runtime.
+When using a bed mesh, it is recommended to configure it with a zero reference position
+which used to be the relative reference index ("bed_mesh:zero_reference_position" setting).
+However, this is no longer enforced. With a configured zero reference position, the mesh
+becomes Z=0 at this position. So, it's good to calibrate Z at this point. If there is no
+"bed_xy_position", in the configuration, the zero reference position will be read
+each time the calibration is started. It's possible to change this position with a macro
+at runtime.
 
 This is used by adaptive mesh macros. They create a smaller mesh that is applied only to the
 area that will be used by the current print job. An example would be the Frix-x macro which

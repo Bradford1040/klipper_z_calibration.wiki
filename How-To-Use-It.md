@@ -14,7 +14,8 @@ CALIBRATE_Z [BED_POSITION=<X mm, Y mm>]
 
 The optional "BED_POSITION" parameter can be used to specify a different position on the
 bed to be probed. However, if the "bed_xy_position" is not configured and there is no bed mesh
-or relative reference index, this parameter becomes mandatory.
+or zero reference position (which replaces the relative reference index), this parameter
+becomes mandatory.
 
 The "BED_POSITION" argument overrides any configured bed position.
 
