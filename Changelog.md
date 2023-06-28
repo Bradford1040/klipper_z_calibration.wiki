@@ -1,3 +1,10 @@
+- **v1.0.2** (2023-06-28)
+  - Add support for the new `zero_reference_position` of the mesh configuration
+    which replaces the `zero_reference_index`.
+  - Deprecate `clearance` and `max_deviation` properties (as introduced in version 1.0.0).
+- **v1.0.1** (2023-05-08)
+  - Fix a parsing error when only one value was defined for offset_margins
+  - Remove the `max_deviation` default value to be able to configure the `offset_margins`.
 - **v1.0.0** (2023-04-25)
   - The documentation can now be found in the wiki.
   - Split movement from dock to endstop into seperate x and y moves.
