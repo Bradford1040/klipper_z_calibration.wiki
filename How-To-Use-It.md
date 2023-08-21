@@ -85,6 +85,19 @@ The calibration can be reset by executing this GCode command:
 SET_GCODE_OFFSET Z=0.0
 ```
 
+> **NOTE:** Running the `CALIBRATE_Z` command again will also reset the GCode offset before
+> reapplying the new one. So there is no need to add this to the `PRINT_START` macro.
+
+#### Conditional Calibration
+
+If the calibration is only required once, the last successful calibration can be checked as follows:
+
+```text
+{% if printer.z_calibration.last_query != True %}
+  CALIBRATE_Z
+{% endif %}
+```
+
 #### The Z Position Endstop
 
 The `CALIBRATE_Z` command also prints an adjusted position endstop value for the Z axis according
