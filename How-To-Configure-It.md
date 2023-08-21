@@ -123,6 +123,8 @@ probing_second_speed: default from "stepper_z:second_homing_speed" section.
 probing_retract_dist: default from "stepper_z:homing_retract_dist" section.
 #   Distance to retract (in mm) before probing the next sample.
 #   The default is homing_retract_dist from the Z rail configuration.
+#   Caution: if sensorless homing is used on the Z axis with
+#   homing_retract_dist set to zero, this must be set to a value greater zero.
 probing_first_fast: false
 #   If true, the first probing will be faster by the probing speed.
 #   This is to get down faster and not record the result as a
