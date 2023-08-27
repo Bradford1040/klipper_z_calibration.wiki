@@ -17,7 +17,7 @@
   - The offset result is now output with the underlying formula.
   - Likewise, a new z position_endstop is output based on the current offset. This can be used
     as a reference point for adjusting the configuration.
-  - The `clearance` is deprecated and is replaced by the `safe_z_home` due to the change in
+  - The `clearance` is deprecated and is replaced by the `safe_z_height` due to the change in
     behavior. The `safe_z_home` is now an absolute z position to move to.
   - The `max_deviation` is deprecated and is replaced by the `offset_margins` parameter which
     takes one value like the `max_deviation` or two values as `min,max`.
