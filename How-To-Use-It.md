@@ -9,15 +9,18 @@
 The z-offset calibration is started by:
 
 ```text
-CALIBRATE_Z [BED_POSITION=<X mm, Y mm>]
+CALIBRATE_Z [NOZZLE_POSITION=<X mm, Y mm>] [BED_POSITION=<X mm, Y mm>]
 ```
+
+The optional "NOZZLE_POSITION" parameter can be used to specify the nozzle-endstop-position
+using existing position variables, such as those used in a homing macro.
 
 The optional "BED_POSITION" parameter can be used to specify a different position on the
 bed to be probed. However, if the "bed_xy_position" is not configured and there is no bed mesh
-or zero reference position (which replaces the relative reference index), this parameter
+or zero reference position (which replaces the zero reference position), this parameter
 becomes mandatory.
 
-The "BED_POSITION" argument overrides any configured bed position.
+A position can be omitted from the configuration by using the corresponding parameter instead.
 
 If the probe is not attached to the printhead, calibration will be aborted (if a normally closed
 configuration is used). So, macros can help here to attach and detach the probe like this:
