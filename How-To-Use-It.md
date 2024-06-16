@@ -15,11 +15,11 @@ CALIBRATE_Z [NOZZLE_POSITION=<X mm, Y mm>] [SWITCH_POSITION=<X mm, Y mm>] [BED_P
 The optional nozzle, switch and bed position parameter can be used to define a position by gcode or
 to use/test a different value. There are three ways in which the positions can be set (from highest to lowest priority):
 
-|        | nozzle position                  | switch position                  | bed position                    |
-|        |----------------------------------|----------------------------------|---------------------------------|
-| __1.__ | parameter NOZZLE_POSITION        | parameter SWITCH_POSITION        | parameter BED_POSITION          |
-| __2.__ | configuration nozzle_xy_position | configuration switch_xy_position | configuration bed_xy_position   |
-| __3.__ | home_xy_position of safe_z_home  | configuration switch_xy_offsets  | zero_reference_position of mesh |
+| Priority | nozzle position                  | switch position                  | bed position                    |
+|---------:|----------------------------------|----------------------------------|---------------------------------|
+|   __1.__ | parameter NOZZLE_POSITION        | parameter SWITCH_POSITION        | parameter BED_POSITION          |
+|   __2.__ | configuration nozzle_xy_position | configuration switch_xy_position | configuration bed_xy_position   |
+|   __3.__ | home_xy_position of safe_z_home  | configuration switch_xy_offsets  | zero_reference_position of mesh |
 
 A position can be omitted from the configuration by using the corresponding parameter instead.
 
