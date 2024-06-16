@@ -1,3 +1,11 @@
+- **v1.1.0** (2024-06-16)
+  - Bugfix for not reading the safe_z_home position
+  - Add new gcode parameter for the switch position
+  - Add new gcode parameter for the switch offset
+- **v1.0.3** (2024-06-10)
+  - Compatibility with Klipper restored
+  - Add new gcode parameter for the nozzle position
+  - Use probe session to indicate multiple probes
 - **v1.0.2** (2023-06-28)
   - Add support for the new `zero_reference_position` of the mesh configuration
     which replaces the `zero_reference_index`.

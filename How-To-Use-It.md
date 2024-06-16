@@ -9,18 +9,22 @@
 The z-offset calibration is started by:
 
 ```text
-CALIBRATE_Z [NOZZLE_POSITION=<X mm, Y mm>] [BED_POSITION=<X mm, Y mm>]
+CALIBRATE_Z [NOZZLE_POSITION=<X mm, Y mm>] [SWITCH_POSITION=<X mm, Y mm>] [BED_POSITION=<X mm, Y mm>] [SWITCH_OFFSET=<offset>]
 ```
 
-The optional "NOZZLE_POSITION" parameter can be used to specify the nozzle-endstop-position
-using existing position variables, such as those used in a homing macro.
+The optional nozzle, switch and bed position parameter can be used to define a position by gcode or
+to use/test a different value. There are three ways in which the positions can be set (from highest to lowest priority):
 
-The optional "BED_POSITION" parameter can be used to specify a different position on the
-bed to be probed. However, if the "bed_xy_position" is not configured and there is no bed mesh
-or zero reference position (which replaces the zero reference position), this parameter
-becomes mandatory.
+|      | nozzle position                  | switch position                  | bed position                    |
+|      |----------------------------------|----------------------------------|---------------------------------|
+|__1.__| parameter NOZZLE_POSITION        | parameter SWITCH_POSITION        | parameter BED_POSITION          |
+|__2.__| configuration nozzle_xy_position | configuration switch_xy_position | configuration bed_xy_position   |
+|__3.__| home_xy_position of safe_z_home  | configuration switch_xy_offsets  | zero_reference_position of mesh |
 
 A position can be omitted from the configuration by using the corresponding parameter instead.
+
+The SWITCH_OFFSET parameter can also be used to use a value by gcode or to test a different
+offset without the need to change the configuration and restart the Klipper firmware.
 
 If the probe is not attached to the printhead, calibration will be aborted (if a normally closed
 configuration is used). So, macros can help here to attach and detach the probe like this:
@@ -29,15 +33,14 @@ configuration is used). So, macros can help here to attach and detach the probe 
 [gcode_macro CALIBRATE_Z]
 rename_existing: BASE_CALIBRATE_Z
 gcode:
-    {% set bed_position = params.BED_POSITION|default('None') %}
+    {% set nozzle_position = params.NOZZLE_POSITION %}
+    {% set switch_position = params.SWITCH_POSITION %}
+    {% set bed_position = params.BED_POSITION %}
+    {% set switch_offset = params.SWITCH_OFFSET %}
     G28                         # can also be a conditional homing macro
     M117 Z-Calibration..
     ATTACH_PROBE                # a macro for fetching the probe first
-    {% if bed_position != 'None' %}
-      BASE_CALIBRATE_Z BED_POSITION={bed_position}
-    {% else %}
-      BASE_CALIBRATE_Z
-    {% endif %}
+    BASE_CALIBRATE_Z NOZZLE_POSITION={nozzle_position} SWITCH_POSITION={switch_position} BED_POSITION={bed_position} SWITCH_OFFSET={switch_offset}
     DETACH_PROBE                # and parking it afterwards (or DOCK_PROBE in klicky macros)
     M117
 ```
@@ -112,7 +115,7 @@ the configuration. This ensures that larger offsets do not occur.
 There is also a PROBE_Z_ACCURACY command to test the accuracy of the z endstop:
 
 ```text
-PROBE_Z_ACCURACY [PROBE_SPEED=<mm/s>] [LIFT_SPEED=<mm/s>] [SAMPLES=<count>] [SAMPLE_RETRACT_DIST=<mm>]
+PROBE_Z_ACCURACY [NOZZLE_POSITION=<X mm, Y mm>] [PROBE_SPEED=<mm/s>] [LIFT_SPEED=<mm/s>] [SAMPLES=<count>] [SAMPLE_RETRACT_DIST=<mm>]
 ```
 
 It calculates the maximum, minimum, average, median and standard deviation of multiple probe samples
@@ -121,8 +124,12 @@ to their corresponding settings in the z_calibration config section.
 
 ### Command CALCULATE_SWITCH_OFFSET
 
-This command is new. It is intended to help you find the correct switch-offset by manually
+This command is intended to help you find the correct switch-offset by manually
 calibrating the Z offset.
+
+```text
+CALCULATE_SWITCH_OFFSET [SWITCH_OFFSET=<offset>]
+```
 
 1. Set the `switch_offset` to any value greater 0.0 (for example: 0.5)
 2. Restart the Klipper firmware
