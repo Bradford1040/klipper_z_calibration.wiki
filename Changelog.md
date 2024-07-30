@@ -1,3 +1,5 @@
+- **v1.1.1** (2024-07-30)
+  - (Error) messages revised
 - **v1.1.0** (2024-06-16)
   - Bugfix for not reading the safe_z_home position
   - Add new gcode parameter for the switch position
