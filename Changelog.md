@@ -1,3 +1,5 @@
+- **v1.1.2** (2024-08-01)
+  - Fix compatibility with Klipper not reading the zero_reference_position from the bed mesh.
 - **v1.1.1** (2024-07-30)
   - (Error) messages revised
 - **v1.1.0** (2024-06-16)
