@@ -19,7 +19,7 @@
   - Remove the `max_deviation` default value to be able to configure the `offset_margins`.
 - **v1.0.0** (2023-04-25)
   - The documentation can now be found in the wiki.
-  - Split movement from dock to endstop into seperate x and y moves.
+  - Split movement from dock to endstop into separate x and y moves.
   - Add option to wiggle after nozzle probing (thanks to [poernahi](https://github.com/poernahi)).
   - The "nozzle_xy_position" is now optional and defaults to "safe_z_home" position
     (inspired by [whi-tw](https://github.com/whi-tw)).
@@ -66,7 +66,7 @@
   - New configurations for executing G-Code commands (useful for Voron V1 users).
   - Bugfix for configuring the z_calibration too early (many thanks to Frix-x).
   - New example configurations.
-  - **Action needed** for the Moonraker update, see: [Moonraker Update Manager](https://github.com/protoloft/klipper_z_calibration/wiki/How-To-Install-It#moonraker-update-manager)
+  - **Action needed** for the Moonraker update, see: [Moonraker Update Manager](https://github.com/Bradford1040/klipper_z_calibration/wiki/How-To-Install-It#moonraker-update-manager)
 - **v0.7.0** (2021-06-23)
   - New "PROBE_Z_ACCURACY" command.
   - Rename the dummy service (**CAUTION**: the configuration needs to be adjusted for this!).

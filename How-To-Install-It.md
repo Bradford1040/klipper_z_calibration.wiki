@@ -4,7 +4,7 @@ To install this plugin, you just need to clone this repo and run the `install.sh
 
 ```bash
 cd ~
-git clone https://github.com/protoloft/klipper_z_calibration.git
+git clone https://github.com/Bradford1040/klipper_z_calibration.git
 ./klipper_z_calibration/install.sh
 ```
 
@@ -55,14 +55,14 @@ adding this configuration block to the "moonraker.conf" file:
 [update_manager z_calibration]
 type: git_repo
 path: ~/klipper_z_calibration
-origin: https://github.com/protoloft/klipper_z_calibration.git
+origin: https://github.com/Bradford1040/klipper_z_calibration.git
 managed_services: klipper
 ```
 
 This requires that you clone this repository into your home directory (e.g. /home/pi):
 
 ```bash
-git clone https://github.com/protoloft/klipper_z_calibration.git
+git clone https://github.com/Bradford1040/klipper_z_calibration.git
 ```
 
 And link the plugin into Klipper:

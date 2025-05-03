@@ -1,8 +1,8 @@
->:pushpin: **Qick Hint:** Remember, the smaller the switch-offset, the further the
+>:pushpin: **Quick Hint:** Remember, the smaller the switch-offset, the further the
 > nozzle is away from the bed! :wink:
 
 Although I wrote at the beginning that you never have to calibrate the z-offset manually
-again, you should do it now. This will prevent the calculated z-offset from becomming too
+again, you should do it now. This will prevent the calculated z-offset from becoming too
 large. So, this plugin acts more like an automatic baby-stepping.
 
 ### Preconditions
@@ -168,8 +168,8 @@ can be found [here](https://github.com/Frix-x/klippain).
 
 The "z_calibration:switch_offset" is the aforementioned offset from the switch body (which is
 the probed position) to the actual trigger point above it. A starting point for this value can
-be taken from the datasheet of the Omron switch (D2F-5: 0.5mm and SSG-5H: 0.7mm). It's safe to
-start with a little less depending on the squishiness you prefer for the first layer (for me,
+be taken from the datasheet of the Omron (microswitch) switch (D2F-5: 0.5mm and SSG-5H: 0.7mm). It's safe to
+start with a little less depending on the squishiest you prefer for the first layer (for me,
 it's about 0.46 for the D2F-5). **So, with a smaller offset value, the nozzle is further away from
 the bed!** This value cannot be negative.
 

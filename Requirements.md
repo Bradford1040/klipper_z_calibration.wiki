@@ -1,5 +1,5 @@
 - A z endstop where the tip of the nozzle drives on a switch (like the standard
-  Voron V1/V2 enstop). **It does not work with the virtual pin of the probe as an endstop!**
+  Voron V1/V2 endstop). **It does not work with the virtual pin of the probe as an endstop!**
   It is not necessary to have a Voron printer, but this type of endstop.
 - A magnetic switch based probe at the print head - instead of the standard inductive probe
   (e.g. [this one from Annex](https://github.com/Annex-Engineering/Quickdraw_Probe),
